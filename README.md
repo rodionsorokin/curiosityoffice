@@ -1,6 +1,13 @@
 # curiosityoffice.com
 
-Static one-page site. No build step: GitHub Pages serves `index.html` from the root of `main`.
+One-page site plus one server function for the first conversation on the page.
+
+- `index.html` is the whole page, static, no build step.
+- `api/chat.js` is the function behind the conversation (Vercel function format). It calls the Claude API and streams the reply. It needs `ANTHROPIC_API_KEY` in its environment.
+- `api/prompt.js` is the brief the AI works from: the opening question, how it asks, what it never does, the shape of the one page. Edit it like copy.
+- `dev/server.mjs` previews both locally: `npm install`, then `npm run dev` (real replies, needs the key) or `MOCK=1 npm run dev` (canned replies, costs nothing).
+
+GitHub Pages can serve the page but cannot run the function. Until the site is hosted somewhere that runs `api/chat.js`, the conversation falls back to "send what you wrote to Rodion" by email.
 
 ## Publish
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Curiosity Office™ · Rodion Sorokin · Product vision and strategy</title>
-<meta name="description" content="Curiosity Office is Rodion Sorokin’s product strategy practice. He helps founders and product leads decide where the product goes next, and what to drop. Start with a second look: €1,000, one week. Based in Paris, works internationally.">
+<meta name="description" content="Curiosity Office is Rodion Sorokin’s product strategy practice. He helps founders and product leads decide where the product goes next, and what to drop. Start with a first conversation on the site. Based in Paris, works internationally.">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Fonts: self-hosted, the same latin slices Google Fonts serves. Only the slices the page needs are fetched. */
@@ -77,13 +77,14 @@ b { font-weight: 600; }
 /* header */
 .top { padding-block: 34px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .top nav { display: flex; gap: clamp(16px, 2.4vw, 30px); }
-.top nav a { font-size: var(--t-small); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.top nav a { white-space: nowrap; font-size: var(--t-small); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .logo { width: 330px; max-width: 70vw; }
 
 /* hero: the person is on the first screen */
 .hero { display: grid; gap: 22px; padding-block: clamp(56px, 7vw, 88px) 0; }
 .hero h1 { max-width: 1060px; margin-bottom: 18px; font-size: var(--t-hero); line-height: 1.05; letter-spacing: -0.04em; }
 .hero .stack { gap: 22px; max-width: 640px; }
+.hero > :nth-child(3) { animation-delay: .15s; }
 
 /* entrance: the first screen settles in, nothing below it moves */
 @keyframes settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -95,6 +96,34 @@ b { font-weight: 600; }
 /* hand-drawn line: inline SVG, constant pen width at any size (vector-effect), no animation */
 .stroke { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .scribble .stroke { position: absolute; left: -0.06em; bottom: -0.22em; width: calc(100% + 0.26em); height: 0.34em; stroke-width: 0.055em; }
+
+/* the first conversation: a sheet of paper on the desk, read as a transcript */
+.talk { background: var(--sheet); border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(60,45,20,.12); padding: clamp(22px, 3vw, 36px); max-width: 780px; margin-top: 18px; scroll-margin-top: 20px; }
+.talk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.phases { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; font-size: var(--t-small); color: var(--muted); }
+.phases [aria-current] { color: var(--ink); font-weight: 600; }
+.thread { display: grid; gap: 18px; }
+.thread .q { font-size: clamp(20px, 2vw, 24px); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; text-wrap: pretty; }
+.thread .a { white-space: pre-wrap; padding-left: 16px; border-left: 2px solid var(--rule); color: #3A3631; }
+.thread .q, .thread .a { animation: settle .3s ease both; }
+.thinking { display: block; width: 72px; height: 14px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 2.5px; stroke-linecap: round; stroke-dasharray: 80; animation: draw 1.6s ease-in-out infinite; }
+@keyframes draw { from { stroke-dashoffset: 80; } 60%, to { stroke-dashoffset: 0; } }
+.answer { display: grid; gap: 14px; margin-top: 22px; }
+.answer textarea { width: 100%; min-height: 96px; resize: none; overflow: hidden; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; }
+.answer textarea::placeholder { color: var(--muted); }
+.answer textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-color: transparent; }
+.answer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.btn[disabled] { background: #B9B3A9; cursor: default; }
+.btn.quiet { background: none; color: var(--ink); padding: 0; border-radius: 4px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.btn.quiet:hover { background: none; color: #55504A; }
+.talk-msg { font-size: var(--t-small); }
+.talk-note { margin-top: 18px; max-width: 620px; }
+.page h3 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 26px 0 8px; }
+.page h3:first-child { margin-top: 0; }
+.page p + p { margin-top: 10px; }
+.page ul { padding-left: 1.2em; display: grid; gap: 6px; }
+.page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--rule); }
+@media (prefers-reduced-motion: reduce) { .thread .q, .thread .a { animation: none; } .thinking { animation: none; stroke-dashoffset: 0; } }
 
 /* small uppercase label that names a section or a column */
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -142,8 +171,6 @@ b { font-weight: 600; }
 .stop::before { content: ""; position: absolute; left: 0; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px var(--paper); }
 .stop b { font-size: 20px; letter-spacing: -0.02em; }
 .stop .eyebrow { margin-bottom: 2px; }
-.start { margin-top: 56px; }
-.start a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* proof */
 .quotes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 36px; }
@@ -205,7 +232,7 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
   .logos .visa { width: 72px; } .logos .privat { width: 140px; } .logos .bog { width: 150px; } .logos .kov { width: 150px; } .logos .comfy { width: 112px; }
   .top nav .more { display: none; }
   .br { display: none; }
-  .logo { width: 230px; }
+  .logo { width: 190px; }
 }
 </style>
 <meta name="author" content="Rodion Sorokin">
@@ -225,14 +252,14 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://curiosityoffice.com/">
 <meta property="og:title" content="Curiosity Office · Rodion Sorokin">
-<meta property="og:description" content="A product strategy practice. Rodion Sorokin helps founders decide where the product goes next, and what to drop. Start with a second look: €1,000, one week.">
+<meta property="og:description" content="A product strategy practice. Rodion Sorokin helps founders decide where the product goes next, and what to drop. Start with a first conversation, right on the site.">
 <meta property="og:image" content="https://curiosityoffice.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Curiosity Office logo above a drawing of a curious figure peeking over a hill full of open portals">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Curiosity Office · Rodion Sorokin">
-<meta name="twitter:description" content="A product strategy practice. Rodion Sorokin helps founders decide where the product goes next, and what to drop. Start with a second look: €1,000, one week.">
+<meta name="twitter:description" content="A product strategy practice. Rodion Sorokin helps founders decide where the product goes next, and what to drop. Start with a first conversation, right on the site.">
 <meta name="twitter:image" content="https://curiosityoffice.com/img/og.jpg">
 <script type="application/ld+json">
 {
@@ -285,22 +312,22 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
       "areaServed": "Worldwide",
       "availableLanguage": ["en", "uk", "ru"],
       "knowsAbout": ["Product vision", "Product strategy", "Value proposition", "Prioritization", "Experiment design"],
-      "potentialAction": { "@type": "ReserveAction", "name": "Book a second look", "target": "https://calendly.com/rodionsorokin" },
+      "potentialAction": { "@type": "CommunicateAction", "name": "Start a first conversation", "target": "https://curiosityoffice.com/#talk" },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Three ways to work together",
         "itemListElement": [
           {
             "@type": "Offer",
-            "url": "https://curiosityoffice.com/#second-look",
-            "price": "1000",
+            "url": "https://curiosityoffice.com/#first-conversation",
+            "price": "0",
             "priceCurrency": "EUR",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://curiosityoffice.com/#second-look",
-              "name": "A second look",
+              "@id": "https://curiosityoffice.com/#first-conversation",
+              "name": "A first conversation",
               "serviceType": "Strategy consultation",
-              "description": "For when a big call is coming, or you’ve stared at the problem so long you can’t see it anymore. Two one-hour sessions, 2–5 days apart: first you tell everything, then Rodion comes back with what he thinks the real problem is, where to put effort and what to stop doing. Ends with a one-page written summary.",
+              "description": "About ten minutes on the site: an AI trained on how Rodion asks questions asks a handful of them and writes one page about your product: what you said, what doesn’t add up, and where Rodion would start. If you send him the page, he replies within two days and the first call starts where the page ends.",
               "provider": { "@id": "https://curiosityoffice.com/#office" }
             }
           },
@@ -341,7 +368,7 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
 
 <header class="wrap top">
   <a href="/" aria-label="Curiosity Office, home"><picture><source srcset="img/logo.webp" type="image/webp"><img class="logo" src="img/logo.png" alt="Curiosity Office" width="564" height="69" decoding="async"></picture></a>
-  <nav><a class="more" href="#work">Work</a><a class="more" href="#how">How I work</a><a class="more" href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav><a class="more" href="#work">Work</a><a class="more" href="#how">How I work</a><a class="more" href="#about">About</a><a href="#talk">Start a conversation</a></nav>
 </header>
 
 <main>
@@ -349,7 +376,33 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
     <h1>Curiosity Office is a product strategy practice. I help founders decide where the product goes next, and what to drop.</h1>
     <div class="stack">
       <p class="measure">I’m Rodion Sorokin. Fifteen years of shipping products and advising founders, banks and companies. I come in from outside, find the real problem, and leave your team with a direction written down. Your team does the building.</p>
-      <p class="hero-cta"><a class="btn" href="#second-look">Start with a second look · €1,000 <span aria-hidden="true">→</span></a></p>
+    </div>
+
+    <div class="talk" id="talk">
+      <div class="talk-head">
+        <p class="eyebrow" id="talk-label">Start here</p>
+        <ol class="phases" aria-label="Where you are in the conversation"><li aria-current="step">Tell</li><li>Dig</li><li>One page</li></ol>
+      </div>
+      <div class="thread" id="thread" role="log" aria-live="polite">
+        <p class="q">Tell me what you’re building, and what’s bugging you about it. Messy is fine.</p>
+      </div>
+      <form class="answer" id="answer">
+        <textarea id="field" name="answer" rows="3" maxlength="4000" aria-label="Your answer" placeholder="A few lines, the way you’d say it out loud"></textarea>
+        <div class="answer-row">
+          <button class="btn" id="send" type="submit">Answer <span aria-hidden="true">→</span></button>
+          <button class="btn quiet" id="enough" type="button" hidden>That’s enough. Write my page</button>
+          <button class="btn quiet" id="undo" type="button" hidden>Bring the conversation back</button>
+        </div>
+        <p class="talk-msg" id="msg" role="status" hidden></p>
+      </form>
+      <div class="page" id="page" hidden></div>
+      <div class="page-actions" id="page-actions" hidden>
+        <a class="btn" id="mail" href="mailto:rodion@curiosityoffice.com">Send it to Rodion <span aria-hidden="true">→</span></a>
+        <button class="btn quiet" id="copy" type="button">Copy the page</button>
+        <button class="btn quiet" id="restart" type="button">Start over</button>
+      </div>
+      <p class="label talk-note" id="note">About ten minutes, a handful of questions, and you leave with one page about your product. The questions come from an AI trained on how I ask them. It isn’t me and it won’t give advice. Nothing is saved on my side until you send me the page.</p>
+      <noscript><p class="label talk-note">This part needs JavaScript. Without it, write to <a href="mailto:rodion@curiosityoffice.com">rodion@curiosityoffice.com</a>.</p></noscript>
     </div>
   </section>
 
@@ -406,31 +459,31 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
   <section class="section wrap" id="how">
     <div class="sec-head">
       <p class="eyebrow">How I work</p>
-      <h2>Three ways to work together. Most people start with the first.</h2>
+      <h2>It starts with a conversation. Then one of two ways to work together.</h2>
     </div>
 
-    <article class="offer" id="second-look">
+    <article class="offer" id="first-conversation">
       <div class="offer-top">
         <div class="stack">
-          <p class="kicker"><span>01</span>A second look</p>
-          <h3>An outside read on your hardest question, in a week.</h3>
-          <p class="for">For when a big call is coming, or you’ve stared at the problem so long you can’t see it anymore.</p>
+          <p class="kicker"><span>01</span>A first conversation</p>
+          <h3>See how I ask before you decide anything.</h3>
+          <p class="for">For when you were told to talk to me, or you’ve stared at the problem so long you can’t see it anymore.</p>
         </div>
         <div>
           <dl class="spec">
-            <div><dt class="eyebrow">Time</dt><dd>One week. Two one-hour sessions, 2–5 days apart</dd></div>
-            <div><dt class="eyebrow">Price</dt><dd>€1,000</dd></div>
-            <div><dt class="eyebrow">You get</dt><dd>One page you can forward to the team</dd></div>
+            <div><dt class="eyebrow">Time</dt><dd>About ten minutes, then a call</dd></div>
+            <div><dt class="eyebrow">Price</dt><dd>Free</dd></div>
+            <div><dt class="eyebrow">You get</dt><dd>One page about your product</dd></div>
           </dl>
-          <p class="cta"><a class="btn" href="https://calendly.com/rodionsorokin" target="_blank" rel="noopener">Book a second look <span aria-hidden="true">→</span></a></p>
+          <p class="cta"><a class="btn" href="#talk">Start the conversation <span aria-hidden="true">↑</span></a></p>
         </div>
       </div>
       <div class="path">
         <svg class="stroke" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#line"/></svg>
-        <div class="stop"><span class="eyebrow">Hour one</span><b>Tell</b><p>You tell me everything, messy as it is. I mostly ask questions.</p></div>
-        <div class="stop"><span class="eyebrow">A few days</span><b>Think</b><p>I take the time to live with it.</p></div>
-        <div class="stop"><span class="eyebrow">Hour two</span><b>Answer</b><p>What I think the real problem is, where to put your effort, and what to stop doing.</p></div>
-        <div class="stop"><span class="eyebrow">After</span><b>One page</b><p>All of it written down, short enough to forward.</p></div>
+        <div class="stop"><span class="eyebrow">On this page</span><b>Tell</b><p>You say where you are, messy as it is. An AI trained on my questions asks a few of them.</p></div>
+        <div class="stop"><span class="eyebrow">Right after</span><b>One page</b><p>What you said, what doesn’t add up, and where I’d start. Yours to keep.</p></div>
+        <div class="stop"><span class="eyebrow">If you send it</span><b>I read it</b><p>I reply within two days. If I’m not the right person, I’ll say so.</p></div>
+        <div class="stop"><span class="eyebrow">Then</span><b>We talk</b><p>An hour, the two of us, starting where the page ends.</p></div>
       </div>
     </article>
 
@@ -447,7 +500,6 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
             <div><dt class="eyebrow">Price</dt><dd>Agreed with the scope, before we start</dd></div>
             <div><dt class="eyebrow">You get</dt><dd>A written strategy</dd></div>
           </dl>
-          <p class="cta"><a class="link" href="mailto:rodion@curiosityoffice.com?subject=Shaping%20the%20vision">Write to me about a project →</a></p>
         </div>
       </div>
       <div class="path">
@@ -469,10 +521,9 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
         <div>
           <dl class="spec">
             <div><dt class="eyebrow">Time</dt><dd>Ongoing, committed by the quarter</dd></div>
-            <div><dt class="eyebrow">Price</dt><dd>On request</dd></div>
+            <div><dt class="eyebrow">Price</dt><dd>Agreed before we start</dd></div>
             <div><dt class="eyebrow">You get</dt><dd>One or two meetings a week</dd></div>
           </dl>
-          <p class="cta"><a class="link" href="mailto:rodion@curiosityoffice.com?subject=Holding%20the%20course">Write to me about a retainer →</a></p>
         </div>
       </div>
       <div class="path three">
@@ -482,8 +533,6 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
         <div class="stop"><b>Correct</b><p>Small corrections, before they turn into big ones.</p></div>
       </div>
     </article>
-
-    <p class="start">Not sure which one fits? <a href="#contact">Start with a second look.</a> We’ll both know by the end of it.</p>
   </section>
 
   <section class="section wrap">
@@ -542,9 +591,9 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
 
   <section class="section wrap contact" id="contact">
     <h2>Let’s look at what you’re building</h2>
-    <p>Pick a time for the first hour. Or write a few lines about where you are and what’s bugging you, and I’ll reply within two days. If I’m not the right person, I’ll say so.</p>
-    <a class="btn" href="https://calendly.com/rodionsorokin" target="_blank" rel="noopener">Book a second look · €1,000 <span aria-hidden="true">→</span></a>
-    <p class="label">or write to <a class="mail" href="mailto:rodion@curiosityoffice.com">rodion@curiosityoffice.com</a></p>
+    <p>Start with the conversation at the top of this page. Or write a few lines about where you are and what’s bugging you, and I’ll reply within two days. If I’m not the right person, I’ll say so.</p>
+    <a class="btn" href="#talk">Start the conversation <span aria-hidden="true">↑</span></a>
+    <p class="label">or write to <a class="mail" href="mailto:rodion@curiosityoffice.com">rodion@curiosityoffice.com</a>, or <a class="mail" href="https://calendly.com/rodionsorokin" target="_blank" rel="noopener">pick a time to talk</a></p>
   </section>
 </main>
 
@@ -553,6 +602,135 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
     <span>Paris, France</span>
   </div>
 </footer>
+
+<script>
+/* The first conversation.
+   Stages: idle → waiting (the line draws itself) → reply streams in → idle … → the page.
+   The whole exchange is kept in this browser, so a reload or a failed request loses nothing. */
+(() => {
+  const API = document.documentElement.dataset.api || "/api/chat";
+  const KEY = "co-talk-v1";
+  const MAIL = "rodion@curiosityoffice.com";
+  const ENOUGH_AFTER = 3; // answers before "write my page" is offered
+  const $ = (id) => document.getElementById(id);
+  const thread = $("thread"), form = $("answer"), field = $("field"), send = $("send"), enough = $("enough"), undo = $("undo"),
+        msg = $("msg"), page = $("page"), actions = $("page-actions"), note = $("note"), phases = document.querySelectorAll(".phases li");
+  const opening = thread.querySelector(".q").textContent;
+
+  let state = { turns: [], page: "", draft: "" }; // turns: [{ role: "user" | "assistant", text }]
+  let backup = null, busy = false;
+  try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+  const answers = () => state.turns.filter((t) => t.role === "user").length;
+
+  function line(cls, text) { const p = document.createElement("p"); p.className = cls; p.textContent = text; thread.append(p); return p; }
+  function grow() { field.style.height = "auto"; field.style.height = field.scrollHeight + 2 + "px"; }
+  function say(text) { msg.textContent = text; msg.hidden = !text; }
+
+  function renderPage(text) {
+    page.replaceChildren();
+    let list = null;
+    for (const raw of text.split("\n")) {
+      const s = raw.trim();
+      if (!s) { list = null; continue; }
+      if (s.startsWith("## ")) { const h = document.createElement("h3"); h.textContent = s.slice(3); page.append(h); list = null; }
+      else if (s.startsWith("- ")) { if (!list) { list = document.createElement("ul"); page.append(list); } const li = document.createElement("li"); li.textContent = s.slice(2); list.append(li); }
+      else { const p = document.createElement("p"); p.textContent = s; page.append(p); list = null; }
+    }
+  }
+  const plain = () => state.page.replace(/^## /gm, "").trim();
+  const transcript = () => [opening, ...state.turns.map((t) => (t.role === "user" ? "> " : "") + t.text)].join("\n\n");
+
+  function render() {
+    const n = answers(), done = !!state.page;
+    phases.forEach((li, i) => li.toggleAttribute("aria-current", i === (done ? 2 : n >= 2 ? 1 : 0)));
+    phases.forEach((li) => li.hasAttribute("aria-current") && li.setAttribute("aria-current", "step"));
+    thread.hidden = form.hidden = done;
+    page.hidden = actions.hidden = !done;
+    note.hidden = done;
+    if (done) {
+      renderPage(state.page);
+      $("mail").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("A first conversation") + "&body=" + encodeURIComponent(plain() + "\n\n—\nSent from curiosityoffice.com");
+    }
+    send.disabled = busy;
+    $("talk-label").textContent = done ? "Your page" : "Start here";
+    field.readOnly = busy;
+    enough.hidden = busy || done || n < ENOUGH_AFTER || state.turns.at(-1)?.role !== "assistant";
+    undo.hidden = !backup || n > 0 || done;
+  }
+
+  function restore() {
+    thread.querySelectorAll(".q, .a, .thinking").forEach((el, i) => i && el.remove());
+    for (const t of state.turns) line(t.role === "user" ? "a" : "q", t.text);
+    field.value = state.draft || ""; grow(); render();
+  }
+
+  async function ask(mode) {
+    busy = true; say(""); render();
+    const wait = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    wait.setAttribute("class", "thinking"); wait.setAttribute("viewBox", "0 0 1000 24"); wait.setAttribute("preserveAspectRatio", "none"); wait.setAttribute("role", "img"); wait.setAttribute("aria-label", "Thinking");
+    wait.innerHTML = '<use href="#line"/>';
+    thread.append(wait);
+    let text = "", out = null, kind = mode;
+    try {
+      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode, messages: state.turns.map((t) => ({ role: t.role, content: t.text })) }) });
+      if (!res.ok || !res.body) throw new Error(String(res.status));
+      kind = res.headers.get("X-Mode") || mode;
+      const reader = res.body.getReader(), decode = new TextDecoder();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        text += decode.decode(value, { stream: true });
+        if (kind === "ask") { if (!out) { wait.remove(); out = line("q", ""); } out.textContent = text; }
+      }
+      if (!text.trim()) throw new Error("empty");
+      wait.remove();
+      if (kind === "page") state.page = text.trim(); else state.turns.push({ role: "assistant", text: text.trim() });
+      save();
+    } catch (err) {
+      wait.remove(); out?.remove();
+      // The answer stays in the thread; only the reply is missing. Offer the way through that needs no server.
+      const busyServer = err.message === "429";
+      say((busyServer ? "Too many conversations at once right now. " : "The reply didn’t come through. ") + "Nothing you wrote is lost.");
+      const again = document.createElement("button"); again.type = "button"; again.className = "btn quiet"; again.textContent = "Try again";
+      again.onclick = () => ask(mode);
+      const mail = document.createElement("a"); mail.className = "mail"; mail.textContent = "send what you wrote to Rodion";
+      mail.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("A first conversation") + "&body=" + encodeURIComponent(transcript());
+      msg.append(" ", again, " or ", mail, ".");
+    }
+    busy = false; render();
+    if (state.page) $("talk").scrollIntoView({ block: "start" }); else field.focus({ preventScroll: true });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = field.value.trim();
+    if (busy) return;
+    if (!text) return field.focus();
+    if (state.turns.at(-1)?.role === "user") { thread.querySelector(".a:last-of-type")?.remove(); state.turns.pop(); } // retyped after a failed reply
+    backup = null;
+    state.turns.push({ role: "user", text }); state.draft = ""; save();
+    line("a", text); field.value = ""; grow();
+    ask("ask");
+  });
+  field.addEventListener("input", () => { state.draft = field.value; save(); grow(); render(); });
+  field.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(pointer: fine)").matches) { e.preventDefault(); form.requestSubmit(); } });
+  enough.addEventListener("click", () => {
+    // the page is written from the answers so far; the last question simply stays unanswered
+    if (state.turns.at(-1)?.role === "assistant") { state.turns.pop(); thread.querySelector(".q:last-of-type")?.remove(); }
+    ask("page");
+  });
+  $("copy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(plain()); e.target.textContent = "Copied"; } catch { e.target.textContent = "Select the text to copy"; }
+    setTimeout(() => (e.target.textContent = "Copy the page"), 2000);
+  });
+  $("restart").addEventListener("click", () => { backup = state; state = { turns: [], page: "", draft: "" }; save(); restore(); field.focus(); });
+  undo.addEventListener("click", () => { state = backup; backup = null; save(); restore(); });
+
+  restore();
+})();
+</script>
 
 </body>
 </html>
