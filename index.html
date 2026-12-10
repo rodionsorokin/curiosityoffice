@@ -13,126 +13,191 @@
 @font-face { font-family: "Crimson Pro"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/crimson-pro-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Crimson Pro"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/crimson-pro-italic-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-
-/* A calling card, set like a page from a notebook: ink on paper.
-   Black ink, one paper tone, one grey. Section names sit in the left margin, content in one reading column.
-   Hierarchy comes from weight and ink, not from boxes. The pen drawings are the only pictures; the pen line appears once. */
+/* Layout: one column of paper, one idea per screen. Hero headline, section heads, body, small labels, plus one display line. */
 :root {
-  --paper: #F7F4ED;
+  --paper: #F7F3ED;
   --ink: #0A0A0A;
-  --grey: #6F6A61;
-  --rule: rgba(10,10,10,.14);
+  --sheet: #FFFFFF;
+  --night: #000000;
+  --on-night: #F7F3ED;
+  --muted: #6B655C;
+  --rule: rgba(10,10,10,.16);
 
   --sans: "Graphik", "Graphik Web", "Inter", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Crimson Pro", Georgia, serif;
 
-  --t-lead: clamp(29px, 4.1vw, 54px);  /* the one sentence */
-  --t-body: 17px;
-  --t-small: 14px;
+  --t-display: clamp(64px, 12.4vw, 158px); /* one line only: change through curiosity */
+  --t-hero: clamp(33px, 5.1vw, 68px);        /* h1 only */
+  --t-head: clamp(32px, 3.8vw, 46px);         /* h2 */
+  --t-body: clamp(17px, 1.45vw, 19px);      /* everything you read */
+  --t-small: 14px;                          /* labels, captions, signatures */
 
-  --margin: 232px;   /* the left margin that holds section names */
-  --measure: 620px;
-  --gap: clamp(72px, 9vw, 128px);
+  --wrap: 1160px;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --section: clamp(96px, 11vw, 150px);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/1.5 var(--sans); letter-spacing: -0.006em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: var(--t-body); line-height: 1.45; letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+}
 img { max-width: 100%; height: auto; display: block; }
-p, h1, h2, h3, ul, figure, blockquote { margin: 0; }
-ul { padding: 0; list-style: none; }
-h2, h3 { font-size: var(--t-body); font-weight: 600; letter-spacing: -0.012em; }
-a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(10,10,10,.35); transition: text-decoration-color .3s ease; }
-a:hover { text-decoration-color: var(--ink); transition-duration: 0s; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
-.grey { color: var(--grey); }
-.small { font-size: var(--t-small); line-height: 1.45; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+p, figure, blockquote, ul, ol { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
+h1, h2 { font-size: var(--t-head); line-height: 1.06; letter-spacing: -0.035em; }
+h3 { font-size: var(--t-body); line-height: 1.3; letter-spacing: -0.01em; }
+b { font-weight: 600; }
+.label { font-size: var(--t-small); color: var(--muted); letter-spacing: .01em; }
 
-.sheet { max-width: 1128px; margin: 0 auto; padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: calc(var(--wrap) + 40px); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.section { padding-block: var(--section) 0; }
+.measure { max-width: 640px; }
+.stack { display: grid; gap: 16px; }
 
-/* top: the name of the office and how to reach it */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 30px 0; }
-.top img { width: 268px; max-width: 58vw; }
-.top a { font-size: var(--t-small); font-weight: 500; white-space: nowrap; }
-.top .short { display: none; }
+.btn {
+  display: inline-flex; align-items: center; gap: .55em; border: 0; cursor: pointer;
+  background: var(--ink); color: var(--paper); font: 600 17px/1 var(--sans); letter-spacing: -0.01em;
+  padding: 19px 30px; border-radius: 10px; text-decoration: none;
+  transition: background-color .15s ease;
+}
+.btn:hover { background: #2A2A2A; }
 
-/* the card itself */
-.lead { padding-block: clamp(56px, 8vw, 104px) 0; }
-.lead .what { font-weight: 500; margin-bottom: 20px; }
-.lead h1 { max-width: 980px; font-size: var(--t-lead); font-weight: 600; line-height: 1.1; letter-spacing: -0.038em; text-wrap: balance; }
-.pen { position: relative; white-space: nowrap; }
-.pen svg { position: absolute; left: -0.02em; bottom: -0.13em; width: calc(100% - 0.2em); height: 0.22em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 0.05em; stroke-linecap: round; pointer-events: none; }
-.hill { margin-top: clamp(28px, 4vw, 56px); }
-.hill img { width: 100%; max-width: 1040px; margin-inline: auto; }
-.hill figcaption { margin-top: 10px; text-align: center; }
+.ticks { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ticks li { position: relative; padding-left: 1.5em; }
+.ticks li::before { content: "\2714\FE0E"; position: absolute; left: 0; top: .05em; font-size: .9em; }
+.ticks.cross li::before { content: "\2718\FE0E"; }
 
-/* sections: name in the margin, content beside it */
-.part { display: grid; grid-template-columns: var(--margin) minmax(0, 1fr); margin-top: var(--gap); padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
-.part > h2 { padding-right: 24px; }
-.col { max-width: var(--measure); display: grid; gap: 28px; }
-.wide { max-width: none; }
+/* header */
+.top { padding-block: 34px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.top nav a { font-size: var(--t-small); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.logo { width: 330px; max-width: 70vw; }
 
-.entry h3 .grey { font-weight: 400; }
-.entry p { margin-top: 2px; }
-.marks { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 40px; padding-top: 6px; }
-.marks img { height: 21px; width: auto; }
-.marks .tall { height: 34px; }
+/* hero: the person is on the first screen */
+.hero { display: grid; gap: 22px; padding-block: clamp(56px, 7vw, 88px) 0; }
+.hero h1 { max-width: 1080px; margin-bottom: 18px; font-size: var(--t-hero); line-height: 1.08; letter-spacing: -0.042em; }
+.hero .stack { gap: 22px; max-width: 640px; }
 
-/* formats: three comparable things, so a table */
-.formats { width: 100%; border-collapse: collapse; }
-.formats th, .formats td { text-align: left; vertical-align: top; padding: 16px 28px 16px 0; border-top: 1px solid var(--rule); font-weight: 400; }
-.formats thead th { border-top: 0; padding-block: 0 10px; font-size: var(--t-small); color: var(--grey); }
-.formats tbody th { width: 24%; font-weight: 600; }
-.formats tbody th span { display: block; font-weight: 400; }
-.formats td:last-child { width: 30%; padding-right: 0; }
+/* entrance: the first screen settles in, nothing below it moves */
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.top, .hero > * { animation: settle .5s ease both; }
+.hero > :nth-child(1) { animation-delay: .05s; }
+.hero > :nth-child(2) { animation-delay: .1s; }
+@media (prefers-reduced-motion: reduce) { .top, .hero > * { animation: none; } }
+.scribble { position: relative; white-space: nowrap; }
+/* hand-drawn line: inline SVG, constant pen width at any size (vector-effect), no animation */
+.stroke { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.scribble .stroke { position: absolute; left: -0.06em; bottom: -0.1em; width: calc(100% + 0.1em); height: 0.26em; stroke-width: 0.055em; }
 
-.voices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; }
-.voices blockquote { font: italic 400 21px/1.32 var(--serif); letter-spacing: 0; text-wrap: pretty; }
-.voices figcaption { margin-top: 10px; }
+/* change: the hill */
+.curiosity { text-align: center; }
+.curiosity img { width: 100%; max-width: 1150px; margin: 0 auto; }
+.display { position: relative; text-wrap: initial; margin-top: calc(var(--t-display) * -1.12); font-size: var(--t-display); line-height: .9; font-weight: 700; letter-spacing: -0.055em; }
+.display span { display: block; }
+.thesis { max-width: 600px; margin: 36px auto 0; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
+.changes { display: grid; gap: 40px; }
 
-.fit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; }
-.fit li { position: relative; padding-left: 1.5em; margin-top: 8px; }
-.fit li::before { content: "\2714\FE0E"; position: absolute; left: 0; font-size: .85em; top: .12em; }
-.fit .no li::before { content: "\2718\FE0E"; }
+/* offers: one path */
+.path { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); margin-top: 56px; }
+.path .stroke { position: absolute; left: 0; right: 0; top: 7px; width: 100%; height: 16px; stroke-width: 3px; }
+.stop { position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 48px; scroll-margin-top: 24px; }
+.stop::before { content: ""; position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px var(--paper); }
+.stop h3 { font-size: 24px; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 4px; }
+.stop .when { font-size: var(--t-small); color: var(--muted); }
+.stop .stays { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule); }
+.stop .stays span { display: block; font-size: var(--t-small); color: var(--muted); }
+.start { margin-top: 40px; }
+.start a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
-.about { display: grid; grid-template-columns: 208px minmax(0, var(--measure)); gap: 40px; align-items: start; }
-.about img { width: 100%; filter: drop-shadow(0 1px 0 rgba(0,0,0,.04)); }
-.about .col { gap: 16px; }
+/* proof */
+.quotes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 64px; }
+.quote { background: var(--sheet); border-radius: 10px; padding: 26px 22px 22px; box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 12px 24px rgba(60,45,20,.12); display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
+.quote:nth-child(1) { transform: rotate(-1.6deg); }
+.quote:nth-child(2) { transform: rotate(0.6deg) translateY(4px); }
+.quote:nth-child(3) { transform: rotate(2deg); }
+.quote:nth-child(4) { transform: rotate(-1deg) translateY(2px); }
+.quote blockquote { font-family: "Crimson Pro", Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.3; letter-spacing: -0.005em; }
+.quote cite { font-style: normal; font-size: var(--t-small); color: var(--muted); }
+.logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 36px; margin-top: 64px; }
+.logos .visa { width: 84px; } .logos .privat { width: 168px; } .logos .bog { width: 232px; } .logos .kov { width: 236px; } .logos .comfy { width: 148px; }
 
-.close { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 280px); gap: 40px; align-items: center; justify-content: space-between; }
-.close .col { gap: 16px; }
-.btn { display: inline-flex; align-items: center; gap: .5em; background: var(--ink); color: var(--paper); font-weight: 600; line-height: 1; padding: 17px 24px; border-radius: 8px; text-decoration: none; transition: background-color .3s ease; }
-.btn:hover { background: #33302B; transition-duration: 0s; }
-.btn:active { background: #000; transform: translateY(1px); }
-.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 8px; }
+/* fit */
+.dance { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 40px; }
+.dance figure { align-self: center; }
+.dance h3 { margin-bottom: 14px; }
+.dance .ticks { gap: 12px; }
+.dance img { width: 100%; max-width: 320px; margin: 0 auto; }
 
-footer { display: flex; justify-content: space-between; gap: 24px; margin-top: var(--gap); padding-block: 22px 36px; border-top: 1px solid var(--rule); }
+/* meet */
+.meet { background: var(--night); color: var(--on-night); border-radius: 12px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 64px); padding: 30px clamp(28px, 6vw, 80px) 40px 30px; }
+.meet .photo { align-self: center; }
+.meet .photo img { width: 100%; max-width: 400px; margin-block: -60px -72px; transform: rotate(-4.5deg); filter: drop-shadow(6px 12px 18px rgba(40,30,15,.28)); }
+.meet .stack { gap: 16px; align-content: center; }
 
-@keyframes settle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.top, .lead > * { animation: settle .5s ease both; }
-.lead > :nth-child(2) { animation-delay: .06s; }
-.lead > :nth-child(3) { animation-delay: .14s; }
-@media (prefers-reduced-motion: reduce) { .top, .lead > * { animation: none; } }
 
-@media (max-width: 860px) {
-  .part { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .part > h2 { color: var(--grey); font-weight: 500; }
-  .voices, .fit, .about, .close { grid-template-columns: minmax(0, 1fr); }
-  .about img { max-width: 180px; }
-  .close figure { max-width: 240px; }
-  .formats thead { display: none; }
-  .formats tr { display: grid; gap: 6px; padding: 16px 0; border-top: 1px solid var(--rule); }
-  .formats th, .formats td, .formats tbody th, .formats td:last-child { width: auto; padding: 0; border: 0; }
-  .formats td:last-child::before { content: "What stays: "; color: var(--grey); }
+/* contact: its own explicit block */
+.contact { display: grid; justify-items: center; gap: 22px; text-align: center; }
+.contact p:not(.label) { max-width: 600px; }
+.mail { font-weight: 500; color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+footer { margin-top: clamp(64px, 7vw, 96px); }
+footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small); color: var(--muted); }
+
+@media (max-width: 960px) {
+  .meet { grid-template-columns: minmax(0, 1fr); }
+  .meet .photo { margin: -40px auto 0; max-width: 260px; }
+  .meet .photo img { margin-block: -24px 8px; }
+  .dance, .works, .beliefs { grid-template-columns: minmax(0, 1fr); }
+  .path { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-left: 40px; }
+  .path .stroke { display: none; }
+  .path::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; border-left: 2px solid var(--ink); }
+  .stop { padding-top: 0; }
+  .stop::before { left: -40px; top: 0; }
+  .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dance figure { order: -1; }
+  .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; gap: 32px 24px; }
 }
 @media (max-width: 560px) {
-  .pen { white-space: normal; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-  .pen svg { display: none; }
-  .top img { width: 190px; }
-  .top .long { display: none; }
-  .top .short { display: inline; }
+  .quotes { grid-template-columns: minmax(0, 1fr); }
+  .scribble { white-space: normal; }
+  .scribble .stroke { display: none; }
+  .scribble { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .logos .visa { width: 72px; } .logos .privat { width: 140px; } .logos .bog { width: 150px; } .logos .kov { width: 150px; } .logos .comfy { width: 112px; }
+  .stop h3 { font-size: 22px; }
+  .br { display: none; }
+  .logo { width: 230px; }
 }
+
+/* work: the names of the things that now exist are the headlines */
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(28px, 5vw, 80px); margin-top: 44px; }
+.work h3 { font-size: clamp(24px, 2.5vw, 31px); line-height: 1.1; letter-spacing: -0.03em; }
+.work h3 a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.work .label { display: block; margin: 8px 0 10px; }
+.also { max-width: 760px; margin-top: 44px; color: var(--muted); }
+
+/* how I think: each belief is entered through a portal, the black oval from the drawings and the logo */
+.beliefs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(28px, 5vw, 80px); margin-top: 48px; }
+.belief { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+.portal { display: grid; place-items: center; width: 58px; height: 38px; margin-top: 2px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 16px; transform: rotate(-20deg); }
+.portal span { transform: rotate(20deg); }
+.belief h3 { font-size: 24px; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 8px; }
+.belief .ask { margin-top: 10px; font-family: "Crimson Pro", Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.28; }
+.more { margin-top: 44px; }
+.more a, .also a, .lede a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+.lede { max-width: 640px; }
+.hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.hero .actions a:not(.btn) { font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.intro { max-width: 640px; margin-top: 16px; }
+@media (max-width: 760px) { .works, .beliefs { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+@media (max-width: 560px) { .work h3 { font-size: 24px; } .belief { grid-template-columns: 50px minmax(0, 1fr); gap: 4px 14px; } .portal { width: 46px; height: 31px; font-size: 14px; } .belief h3 { font-size: 22px; } }
 </style>
 <meta name="author" content="Rodion Sorokin">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -145,7 +210,7 @@ footer { display: flex; justify-content: space-between; gap: 24px; margin-top: v
 <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#F7F4ED">
+<meta name="theme-color" content="#F7F3ED">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Curiosity Office">
 <meta property="og:locale" content="en_US">
@@ -199,7 +264,7 @@ footer { display: flex; justify-content: space-between; gap: 24px; margin-top: v
         "name": "Formats",
         "itemListElement": [
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "A project", "serviceType": "Product strategy project", "description": "Two to six months inside the team, for a new product or business line, a pivot, next year’s direction, or a value proposition that doesn’t land. Ideas and concepts worked through with the team and tested with users. Leaves a tested product concept and the strategy around it.", "provider": { "@id": "https://curiosityoffice.com/#office" } } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ongoing", "serviceType": "Strategic advisory retainer", "description": "For when the direction is set and the hard part is keeping it. One or two meetings a week, committed by the quarter.", "provider": { "@id": "https://curiosityoffice.com/#office" } } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Holding the course", "serviceType": "Strategic advisory retainer", "description": "For when the direction is set and the hard part is keeping it. One or two meetings a week, committed by the quarter.", "provider": { "@id": "https://curiosityoffice.com/#office" } } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "A second look", "serviceType": "Strategy consultation", "description": "Two sessions a few days apart, for when a big call is coming. Ends with one page that can be forwarded to the team.", "provider": { "@id": "https://curiosityoffice.com/#office" } } }
         ]
       }
@@ -209,108 +274,152 @@ footer { display: flex; justify-content: space-between; gap: 24px; margin-top: v
 </script>
 </head>
 <body>
-<div class="sheet">
 
-<header class="top">
-  <a href="/" aria-label="Curiosity Office, home"><picture><source srcset="img/logo.webp" type="image/webp"><img src="img/logo.png" alt="Curiosity Office" width="564" height="69" decoding="async"></picture></a>
-  <a href="mailto:rodion@curiosityoffice.com"><span class="long">rodion@curiosityoffice.com</span><span class="short">Write to Rodion</span></a>
+<header class="wrap top">
+  <a href="/" aria-label="Curiosity Office, home"><picture><source srcset="img/logo.webp" type="image/webp"><img class="logo" src="img/logo.png" alt="Curiosity Office" width="564" height="69" decoding="async"></picture></a>
+  <nav><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
-  <section class="lead">
-    <p class="what">Product strategy for founders and product teams. The practice of Rodion Sorokin, Paris.</p>
-    <h1>I come into a product team, see what it <span class="pen">can no longer see,<svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M0.0 13.87C6.9 13.89 27.8 14.01 41.7 13.98C55.6 13.95 69.4 13.80 83.3 13.68C97.2 13.56 111.1 13.36 125.0 13.27C138.9 13.17 152.8 13.08 166.7 13.10C180.6 13.12 194.4 13.23 208.3 13.40C222.2 13.56 236.1 13.83 250.0 14.07C263.9 14.31 277.8 14.61 291.7 14.82C305.6 15.03 319.4 15.22 333.3 15.32C347.2 15.41 361.1 15.43 375.0 15.41C388.9 15.39 402.8 15.28 416.7 15.18C430.6 15.09 444.4 14.95 458.3 14.84C472.2 14.73 486.1 14.63 500.0 14.52C513.9 14.40 527.8 14.31 541.7 14.14C555.6 13.97 569.4 13.79 583.3 13.51C597.2 13.23 611.1 12.87 625.0 12.47C638.9 12.06 652.8 11.54 666.7 11.07C680.6 10.60 694.4 10.05 708.3 9.63C722.2 9.21 736.1 8.80 750.0 8.55C763.9 8.29 777.8 8.15 791.7 8.10C805.6 8.05 819.4 8.15 833.3 8.26C847.2 8.37 861.1 8.60 875.0 8.77C888.9 8.94 902.8 9.14 916.7 9.28C930.6 9.42 944.4 9.53 958.3 9.63C972.2 9.73 993.1 9.83 1000.0 9.86"/></svg></span> and leave behind a product that looks like it was always meant to exist.</h1>
-    <figure class="hill">
-      <img src="img/curiosity.webp" srcset="img/curiosity-1000.webp 1000w, img/curiosity.webp 2000w" sizes="(max-width: 1088px) calc(100vw - 48px), 1040px" alt="A drawing of a curious figure peeking over a hill full of open portals, a unicorn, a telescope and other possible worlds" width="2000" height="1196" decoding="async">
-      <figcaption class="small grey">Change through curiosity</figcaption>
-    </figure>
+  <section class="wrap hero">
+    <h1>I come into a product team, see what it <span class="scribble">can no longer see,<svg class="stroke" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M0.0 13.87C6.9 13.89 27.8 14.01 41.7 13.98C55.6 13.95 69.4 13.80 83.3 13.68C97.2 13.56 111.1 13.36 125.0 13.27C138.9 13.17 152.8 13.08 166.7 13.10C180.6 13.12 194.4 13.23 208.3 13.40C222.2 13.56 236.1 13.83 250.0 14.07C263.9 14.31 277.8 14.61 291.7 14.82C305.6 15.03 319.4 15.22 333.3 15.32C347.2 15.41 361.1 15.43 375.0 15.41C388.9 15.39 402.8 15.28 416.7 15.18C430.6 15.09 444.4 14.95 458.3 14.84C472.2 14.73 486.1 14.63 500.0 14.52C513.9 14.40 527.8 14.31 541.7 14.14C555.6 13.97 569.4 13.79 583.3 13.51C597.2 13.23 611.1 12.87 625.0 12.47C638.9 12.06 652.8 11.54 666.7 11.07C680.6 10.60 694.4 10.05 708.3 9.63C722.2 9.21 736.1 8.80 750.0 8.55C763.9 8.29 777.8 8.15 791.7 8.10C805.6 8.05 819.4 8.15 833.3 8.26C847.2 8.37 861.1 8.60 875.0 8.77C888.9 8.94 902.8 9.14 916.7 9.28C930.6 9.42 944.4 9.53 958.3 9.63C972.2 9.73 993.1 9.83 1000.0 9.86"/></svg></span> and leave behind a product that looks like it was always meant to exist.</h1>
+    <div class="stack">
+      <p class="lede">Curiosity Office is the product strategy practice of Rodion Sorokin. Fifteen years with founders, banks and companies: VISA, Privatbank, Bank of Georgia, Coca-Cola.</p>
+      <p class="actions"><a class="btn" href="#contact">Write to Rodion <span aria-hidden="true">→</span></a> <a href="#work">See the work</a></p>
+    </div>
   </section>
 
-  <section class="part" id="work">
-    <h2>Work</h2>
-    <div class="col">
-      <div class="entry">
-        <h3><a href="https://developer.visa.com/capabilities/visa-direct-request-to-pay" target="_blank" rel="noopener">A new way to pay</a> <span class="grey">· VISA, 2023–2024</span></h3>
+  <section class="section wrap curiosity">
+    <img src="img/curiosity.webp" srcset="img/curiosity-1000.webp 1000w, img/curiosity.webp 2000w" sizes="(max-width: 1190px) calc(100vw - 40px), 1150px" decoding="async" alt="A drawing of a curious figure peeking over a hill full of open portals, a unicorn, a telescope and other possible worlds" width="2000" height="1196">
+    <h2 class="display"><span>change through</span><span>curiosity</span></h2>
+    <p class="thesis">Every change I’ve been part of started with a question that sounded too simple. I ask those questions, then take the time to see the system behind the answers.</p>
+  </section>
+
+  <section class="section wrap" id="work">
+    <h2>What I left behind</h2>
+    <div class="works">
+      <article class="work">
+        <h3><a href="https://developer.visa.com/capabilities/visa-direct-request-to-pay" target="_blank" rel="noopener">A new way to pay</a></h3>
+        <span class="label">VISA, 2023–2024</span>
         <p>A push-notification-based instant payment method for VISA Direct, replacing invoicing. Piloted with multiple banks in Kazakhstan. Now rolled out internationally.</p>
-      </div>
-      <div class="entry">
-        <h3><a href="https://privatbank.ua/en/prohrama-loyalnosti-pryvit" target="_blank" rel="noopener">The loyalty that works</a> <span class="grey">· Privatbank, 2022–2023</span></h3>
+      </article>
+      <article class="work">
+        <h3><a href="https://privatbank.ua/en/prohrama-loyalnosti-pryvit" target="_blank" rel="noopener">The loyalty that works</a></h3>
+        <span class="label">Privatbank, 2022–2023</span>
         <p>Redesigned the loyalty platform of Ukraine’s largest bank. Merchants get access to the country’s largest customer base, while 14 million users get offers tailored specifically to them.</p>
-      </div>
-      <div class="entry">
-        <h3><a href="https://privatbank.ua/envelopes-p24" target="_blank" rel="noopener">Envelopes</a> <span class="grey">· Privatbank, 2022</span></h3>
+      </article>
+      <article class="work">
+        <h3><a href="https://privatbank.ua/envelopes-p24" target="_blank" rel="noopener">Envelopes</a></h3>
+        <span class="label">Privatbank, 2022</span>
         <p>A product for sorting and collecting money. It became the second-largest financial tool in Ukraine for gathering military-support funds from volunteers.</p>
-      </div>
-      <div class="entry">
-        <h3>Dinner, faster <span class="grey">· MHP, 2019–2020</span></h3>
+      </article>
+      <article class="work">
+        <h3>Dinner, faster</h3>
+        <span class="label">MHP, 2019–2020</span>
         <p>A ready-to-cook culinary line for one of Europe’s largest poultry producers. From concept through supermarket pilot to permanent shelf space in national retail chains.</p>
-      </div>
-      <p class="grey">Also: Bank of Georgia, Coca-Cola, COMFY, Foxtrot, Kovalska, Naftogaz, National Art Museum of Ukraine, Ministry of Digital Transformation of Ukraine, Portmone, Poster, Starlit Group, Ukrsibbank.</p>
-      <div class="marks" role="group" aria-label="Clients">
-        <img src="img/visa.png" loading="lazy" decoding="async" alt="VISA" width="138" height="44">
-        <img src="img/privatbank.png" loading="lazy" decoding="async" alt="PrivatBank" width="316" height="52">
-        <img class="tall" src="img/bog.png" loading="lazy" decoding="async" alt="Bank of Georgia" width="412" height="72">
-        <img src="img/kovalska.png" loading="lazy" decoding="async" alt="Kovalska" width="478" height="45" style="height:16px">
-        <img src="img/comfy.png" loading="lazy" decoding="async" alt="COMFY" width="248" height="58">
-      </div>
+      </article>
+    </div>
+    <p class="also">Also: Bank of Georgia, Coca-Cola, COMFY, Foxtrot, Kovalska, Naftogaz, National Art Museum of Ukraine, Ministry of Digital Transformation of Ukraine, Portmone, Poster, Starlit Group, Ukrsibbank.</p>
+    <div class="quotes">
+      <figure class="quote"><blockquote>Rick has a remote control that lets him teleport to other realities. Rodion is like that remote—showing possible versions of reality that we might never have discovered on our own.</blockquote><cite>Volodymyr from Kovalska</cite></figure>
+      <figure class="quote"><blockquote>With Rodion, you get a chance to look beyond the horizon of your usual day-to-day planning. He helped us see our product from a whole new angle and showed us what needs to be done so it stays in demand in the future.</blockquote><cite>Olexandr from Privatbank</cite></figure>
+      <figure class="quote"><blockquote>Rodion is the kind of person who helps you see the full picture from every possible perspective—whether it’s the technical system, the client’s perspective, or the business side.</blockquote><cite>Ivan from VISA</cite></figure>
+      <figure class="quote"><blockquote>What I love about Rodion is his clear-mindedness. He always has a broad perspective. He brings a ton of fresh ideas that I’ve never heard before, and he’s constantly surprising me with what he contributes.</blockquote><cite>Margo from COMFY</cite></figure>
+    </div>
+    <div class="logos" role="group" aria-label="Clients">
+      <img class="visa" src="img/visa.png" loading="lazy" decoding="async" alt="VISA" width="138" height="44">
+      <img class="privat" src="img/privatbank.png" loading="lazy" decoding="async" alt="PrivatBank" width="316" height="52">
+      <img class="bog" src="img/bog.png" loading="lazy" decoding="async" alt="Bank of Georgia" width="412" height="72">
+      <img class="kov" src="img/kovalska.png" loading="lazy" decoding="async" alt="Kovalska" width="478" height="45">
+      <img class="comfy" src="img/comfy.png" loading="lazy" decoding="async" alt="COMFY" width="248" height="58">
     </div>
   </section>
 
-  <section class="part" id="how">
+  <section class="section wrap" id="think">
+    <h2>How I think</h2>
+    <p class="intro">Some products feel alive. Others feel dead, like someone assembled requirements into a specification. We want to create something alive, and we use methods designed for something dead. Four things I hold to instead.</p>
+    <div class="beliefs">
+      <article class="belief">
+        <span class="portal" aria-hidden="true"><span>1</span></span>
+        <div>
+          <h3>Wholeness comes first</h3>
+          <p>A seed is small and already whole. Most teams launch fragments and promise the rest is coming.</p>
+          <p class="ask">What is the smallest version of this that still contains the whole truth?</p>
+        </div>
+      </article>
+      <article class="belief">
+        <span class="portal" aria-hidden="true"><span>2</span></span>
+        <div>
+          <h3>Strong centers, not features</h3>
+          <p>When you add something that doesn’t strengthen what’s already there, you don’t get more life. You get clutter.</p>
+          <p class="ask">Does this make what’s already here more itself?</p>
+        </div>
+      </article>
+      <article class="belief">
+        <span class="portal" aria-hidden="true"><span>3</span></span>
+        <div>
+          <h3>Resolution, not compromise</h3>
+          <p>Fast or good. Simple or powerful. Split the difference and you get something sort of okay at everything. The best products dissolve the contradiction.</p>
+          <p class="ask">Is there a way to separate these needs so they don’t compete?</p>
+        </div>
+      </article>
+      <article class="belief">
+        <span class="portal" aria-hidden="true"><span>4</span></span>
+        <div>
+          <h3>Emergence, not projection</h3>
+          <p>A roadmap can blind you to what’s trying to emerge. Workarounds, complaints and odd uses are signals. They show where the next step wants to be.</p>
+          <p class="ask">What’s trying to happen right now?</p>
+        </div>
+      </article>
+    </div>
+    <p class="more">The long version is an essay: <a href="https://rodionsorokin.substack.com/p/strategy-without-a-map" target="_blank" rel="noopener">Strategy without a map</a>.</p>
+  </section>
+
+  <section class="section wrap" id="how">
     <h2>How I work</h2>
-    <div class="col wide">
-      <div class="col">
-        <p>I work inside the team. I bring ideas and concepts, and we work them through together. Where it helps, I test them with users and study the market myself.</p>
-        <p>What stays when I leave depends on the format. Sometimes it is a product. Sometimes it is a direction the team builds from.</p>
-      </div>
-      <table class="formats">
-        <thead><tr><th scope="col">Format</th><th scope="col">How it runs</th><th scope="col">What stays</th></tr></thead>
-        <tbody>
-          <tr>
-            <th scope="row">A project <span class="grey">2–6 months</span></th>
-            <td>For a new product or business line, a pivot, next year’s direction, a value proposition that doesn’t land. We work out what you offer and to whom, which way to go and what to drop, and test it early with real users.</td>
-            <td>A product concept, tested, and the strategy around it, written down.</td>
-          </tr>
-          <tr>
-            <th scope="row">Ongoing <span class="grey">By the quarter</span></th>
-            <td>For when the direction is set and the hard part is keeping it. We meet once or twice a week, look at what got done and decide which signals count.</td>
-            <td>Small corrections, before they turn into big ones.</td>
-          </tr>
-          <tr>
-            <th scope="row">A second look <span class="grey">One week</span></th>
-            <td>For when a big call is coming. Two sessions a few days apart: first you tell me everything, then I come back with what I think the real problem is.</td>
-            <td>One page, short enough to forward to the team.</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="small grey">Scope and price are agreed before we start.</p>
+    <p class="intro">I work inside the team. I bring ideas and concepts, and we work them through together. Where it helps, I test them with users and study the market myself. What stays when I leave depends on the format: sometimes a product, sometimes a direction the team builds from.</p>
+    <div class="path">
+      <svg class="stroke" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M0.0 13.98C4.2 13.94 16.7 13.82 25.0 13.75C33.3 13.68 41.7 13.63 50.0 13.57C58.3 13.52 66.7 13.49 75.0 13.44C83.3 13.40 91.7 13.37 100.0 13.32C108.3 13.27 116.7 13.22 125.0 13.15C133.3 13.08 141.7 13.00 150.0 12.89C158.3 12.78 166.7 12.65 175.0 12.50C183.3 12.34 191.7 12.15 200.0 11.94C208.3 11.73 216.7 11.49 225.0 11.23C233.3 10.97 241.7 10.69 250.0 10.39C258.3 10.10 266.7 9.78 275.0 9.48C283.3 9.17 291.7 8.85 300.0 8.55C308.3 8.25 316.7 7.96 325.0 7.69C333.3 7.43 341.7 7.18 350.0 6.97C358.3 6.75 366.7 6.57 375.0 6.42C383.3 6.28 391.7 6.17 400.0 6.09C408.3 6.02 416.7 5.98 425.0 5.97C433.3 5.95 441.7 5.98 450.0 6.02C458.3 6.06 466.7 6.13 475.0 6.21C483.3 6.29 491.7 6.38 500.0 6.48C508.3 6.57 516.7 6.68 525.0 6.78C533.3 6.88 541.7 6.98 550.0 7.07C558.3 7.16 566.7 7.25 575.0 7.34C583.3 7.42 591.7 7.50 600.0 7.59C608.3 7.67 616.7 7.75 625.0 7.84C633.3 7.93 641.7 8.02 650.0 8.12C658.3 8.23 666.7 8.35 675.0 8.49C683.3 8.62 691.7 8.78 700.0 8.95C708.3 9.12 716.7 9.31 725.0 9.52C733.3 9.73 741.7 9.96 750.0 10.19C758.3 10.43 766.7 10.68 775.0 10.93C783.3 11.18 791.7 11.44 800.0 11.68C808.3 11.92 816.7 12.16 825.0 12.37C833.3 12.58 841.7 12.78 850.0 12.94C858.3 13.11 866.7 13.25 875.0 13.35C883.3 13.46 891.7 13.53 900.0 13.57C908.3 13.61 916.7 13.62 925.0 13.60C933.3 13.58 941.7 13.53 950.0 13.46C958.3 13.40 966.7 13.30 975.0 13.21C983.3 13.12 995.8 12.97 1000.0 12.92"/></svg>
+      <article class="stop">
+        <span class="when">2–6 months</span>
+        <h3>A project</h3>
+        <p>For a new product or business line, a pivot, next year’s direction, a value proposition that doesn’t land.</p>
+        <p>We work out what you offer and to whom, which way to go and what to drop, and test it early with real users.</p>
+        <p class="stays"><span>What stays</span>A product concept, tested, and the strategy around it, written down.</p>
+      </article>
+      <article class="stop">
+        <span class="when">Ongoing</span>
+        <h3>Holding the course</h3>
+        <p>For when the direction is set and the hard part is keeping it. Every week brings signals: a customer says something odd, a metric moves, a competitor ships. Most of it is noise.</p>
+        <p>We meet once or twice a week, look at what got done and decide which signals count.</p>
+        <p class="stays"><span>What stays</span>Small corrections, before they turn into big ones.</p>
+      </article>
+      <article class="stop">
+        <span class="when">A week</span>
+        <h3>A second look</h3>
+        <p>For when a big call is coming, or you’ve stared at the problem so long you can’t see it anymore.</p>
+        <p>First you tell me everything, messy as it is. I take a few days to live with it, then come back with what I think the real problem is.</p>
+        <p class="stays"><span>What stays</span>One page, short enough to forward to the team.</p>
+      </article>
     </div>
+    <p class="start">Scope and price are agreed before we start.</p>
   </section>
 
-  <section class="part">
-    <h2>What clients say</h2>
-    <div class="voices">
-      <figure><blockquote>Rick has a remote control that lets him teleport to other realities. Rodion is like that remote—showing possible versions of reality that we might never have discovered on our own.</blockquote><figcaption class="small grey">Volodymyr, Kovalska</figcaption></figure>
-      <figure><blockquote>With Rodion, you get a chance to look beyond the horizon of your usual day-to-day planning. He helped us see our product from a whole new angle and showed us what needs to be done so it stays in demand in the future.</blockquote><figcaption class="small grey">Olexandr, Privatbank</figcaption></figure>
-      <figure><blockquote>Rodion is the kind of person who helps you see the full picture from every possible perspective—whether it’s the technical system, the client’s perspective, or the business side.</blockquote><figcaption class="small grey">Ivan, VISA</figcaption></figure>
-      <figure><blockquote>What I love about Rodion is his clear-mindedness. He always has a broad perspective. He brings a ton of fresh ideas that I’ve never heard before, and he’s constantly surprising me with what he contributes.</blockquote><figcaption class="small grey">Margo, COMFY</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="part">
-    <h2>A good fit</h2>
-    <div class="fit">
+  <section class="section wrap">
+    <h2>Ready to dance?</h2>
+    <div class="dance">
       <div>
-        <h3>I’m the right partner if</h3>
-        <ul>
+        <h3>I’m the right partner if:</h3>
+        <ul class="ticks">
           <li>You lead a product, in a startup or a larger company, and have momentum but no clear picture of where it should go.</li>
           <li>You want to understand the problem before you solve it.</li>
           <li>You’d rather fall in love with the problem than with your idea.</li>
         </ul>
       </div>
-      <div class="no">
-        <h3>I’m not for you if</h3>
-        <ul>
+      <figure><img src="img/dance.webp" srcset="img/dance-640.webp 640w, img/dance.webp 1096w" sizes="320px" loading="lazy" decoding="async" alt="A drawing of a man in black dancing a tango with a white lion" width="1096" height="1006"></figure>
+      <div>
+        <h3>I’m not for you if:</h3>
+        <ul class="ticks cross">
           <li>You need someone to validate a roadmap you’ve already decided on.</li>
           <li>You need extra hands. Your team does the building.</li>
           <li>You’re afraid to hear that your favorite idea might be wrong.</li>
@@ -319,35 +428,31 @@ footer { display: flex; justify-content: space-between; gap: 24px; margin-top: v
     </div>
   </section>
 
-  <section class="part" id="about">
-    <h2>Rodion</h2>
-    <div class="about">
-      <img src="img/rodion.webp" srcset="img/rodion-520.webp 520w, img/rodion.webp 965w" sizes="208px" loading="lazy" decoding="async" alt="Rodion Sorokin in sunglasses against a cliff, black and white" width="965" height="1396">
-      <div class="col">
+  <section class="section wrap" id="about">
+    <div class="meet">
+      <div class="photo"><img src="img/rodion.webp" srcset="img/rodion-520.webp 520w, img/rodion.webp 965w" sizes="(max-width: 960px) 260px, 400px" loading="lazy" decoding="async" alt="Rodion Sorokin in sunglasses against a cliff, black and white" width="965" height="1396"></div>
+      <div class="stack">
+        <h2>Meet Rodion</h2>
         <p>I grew up in a small town where there were more trees than screens. As a kid, I played piano, died early in Counter-Strike, sang in choir, and acted in theater before the adult world convinced me that none of that counted as serious work.</p>
         <p>So I spent fifteen years doing the serious kind: shipping products, advising founders, banks, and government offices. Most hard problems I met were buried under opinions, old decisions and too many priorities. Digging them out was the hard part. That’s the part I do now.</p>
-        <p>I write <a href="https://rodionsorokin.substack.com" target="_blank" rel="noopener">Curiosity Cult</a>, essays on why some products feel alive and others feel dead. Start with <a href="https://rodionsorokin.substack.com/p/strategy-without-a-map" target="_blank" rel="noopener">Strategy without a map</a> or <a href="https://rodionsorokin.substack.com/p/months-to-minutes" target="_blank" rel="noopener">Months to minutes</a>. The rest is on <a href="https://rodionsorokin.com" target="_blank" rel="noopener">rodionsorokin.com</a>.</p>
+        <p>I also write <a href="https://rodionsorokin.substack.com" target="_blank" rel="noopener">Curiosity Cult</a>. Start with <a href="https://rodionsorokin.substack.com/p/strategy-without-a-map" target="_blank" rel="noopener">Strategy without a map</a>, <a href="https://rodionsorokin.substack.com/p/taste-the-granularity-of-perception" target="_blank" rel="noopener">Taste</a>, or <a href="https://rodionsorokin.substack.com/p/months-to-minutes" target="_blank" rel="noopener">Months to minutes</a>. The rest is on <a href="https://rodionsorokin.com" target="_blank" rel="noopener">rodionsorokin.com</a>.</p>
       </div>
     </div>
   </section>
 
-  <section class="part" id="contact">
-    <h2>Ready to dance?</h2>
-    <div class="close">
-      <div class="col">
-        <p>Write a few lines about where you are and what’s bugging you. I reply within two days. If I’m not the right person, I’ll say so.</p>
-        <p class="ways"><a class="btn" href="mailto:rodion@curiosityoffice.com">Write to Rodion <span aria-hidden="true">→</span></a> <a href="https://calendly.com/rodionsorokin" target="_blank" rel="noopener">or pick a time to talk</a></p>
-      </div>
-      <figure><img src="img/dance.webp" srcset="img/dance-640.webp 640w, img/dance.webp 1096w" sizes="300px" loading="lazy" decoding="async" alt="A drawing of a man in black dancing a tango with a white lion" width="1096" height="1006"></figure>
-    </div>
+  <section class="section wrap contact" id="contact">
+    <h2>Let’s look at what you’re building</h2>
+    <p>Write a few lines about where you are and what’s bugging you, and I’ll reply within two days. If I’m not the right person, I’ll say so.</p>
+    <a class="btn" href="mailto:rodion@curiosityoffice.com">Write to Rodion <span aria-hidden="true">→</span></a>
+    <p class="label">rodion@curiosityoffice.com, or <a class="mail" href="https://calendly.com/rodionsorokin" target="_blank" rel="noopener">pick a time to talk</a></p>
   </section>
 </main>
 
-<footer class="small grey">
-  <span>Paris, France</span>
-  <span>You are curious, I like it.</span>
+<footer>
+  <div class="wrap">
+    <span>Paris, France</span>
+  </div>
 </footer>
 
-</div>
 </body>
 </html>
