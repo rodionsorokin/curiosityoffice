@@ -73,7 +73,6 @@ b { font-weight: 600; }
   user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   transition: background-color .25s ease, transform .25s cubic-bezier(.2, .8, .2, 1);
 }
-.btn span { display: inline-block; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 
 .ticks { list-style: none; padding: 0; display: grid; gap: 8px; }
 .ticks li { position: relative; padding-left: 1.5em; }
@@ -205,14 +204,12 @@ main a:not(.btn), .top a { border-radius: 3px; -webkit-tap-highlight-color: tran
   .meet a:not(.btn):hover { color: rgba(247, 243, 237, .62); }
   .top > a:hover { opacity: .7; transition-duration: 0s; }
   .btn:hover { background: #2E2E2E; transition-duration: 0s, .25s; }
-  .btn:hover span { transform: translateX(5px); }
 }
 main a:not(.btn):active, .top a:active { opacity: .5; transition-duration: 0s; }
 .btn:active { background: #000; transform: scale(.965); transition-duration: 0s; }
-.btn:active span { transform: translateX(8px); transition-duration: 0s; }
 .btn:focus-visible { outline-offset: 3px; border-radius: 10px; }
 .meet :focus-visible { outline-color: var(--on-night); }
-@media (prefers-reduced-motion: reduce) { .btn, .btn span, main a, .top a { transition: none; } .btn:hover span, .btn:active, .btn:active span { transform: none; } .btn:active { background: #3A3A3A; } }
+@media (prefers-reduced-motion: reduce) { .btn, main a, .top a { transition: none; } .btn:active { transform: none; } .btn:active { background: #3A3A3A; } }
 </style>
 <meta name="author" content="Rodion Sorokin">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -300,7 +297,7 @@ main a:not(.btn):active, .top a:active { opacity: .5; transition-duration: 0s; }
     <h1>I come into a product team, see what it <span class="scribble">can no longer see,<svg class="stroke" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" d="M0.0 13.87C6.9 13.89 27.8 14.01 41.7 13.98C55.6 13.95 69.4 13.80 83.3 13.68C97.2 13.56 111.1 13.36 125.0 13.27C138.9 13.17 152.8 13.08 166.7 13.10C180.6 13.12 194.4 13.23 208.3 13.40C222.2 13.56 236.1 13.83 250.0 14.07C263.9 14.31 277.8 14.61 291.7 14.82C305.6 15.03 319.4 15.22 333.3 15.32C347.2 15.41 361.1 15.43 375.0 15.41C388.9 15.39 402.8 15.28 416.7 15.18C430.6 15.09 444.4 14.95 458.3 14.84C472.2 14.73 486.1 14.63 500.0 14.52C513.9 14.40 527.8 14.31 541.7 14.14C555.6 13.97 569.4 13.79 583.3 13.51C597.2 13.23 611.1 12.87 625.0 12.47C638.9 12.06 652.8 11.54 666.7 11.07C680.6 10.60 694.4 10.05 708.3 9.63C722.2 9.21 736.1 8.80 750.0 8.55C763.9 8.29 777.8 8.15 791.7 8.10C805.6 8.05 819.4 8.15 833.3 8.26C847.2 8.37 861.1 8.60 875.0 8.77C888.9 8.94 902.8 9.14 916.7 9.28C930.6 9.42 944.4 9.53 958.3 9.63C972.2 9.73 993.1 9.83 1000.0 9.86"/></svg></span> and leave behind a product that looks like it was always meant to exist.</h1>
     <div class="stack">
       <p class="lede">Curiosity Office is the product strategy practice of Rodion Sorokin. Fifteen years with founders and product teams, from startups to VISA, Privatbank, Bank of Georgia and Coca-Cola.</p>
-      <p class="actions"><a class="btn" href="#contact">Write to Rodion <span aria-hidden="true">→</span></a> <a href="#work">See the work</a></p>
+      <p class="actions"><a class="btn" href="#contact">Write to Rodion</a> <a href="#work">See the work</a></p>
     </div>
   </section>
 
@@ -446,7 +443,7 @@ main a:not(.btn):active, .top a:active { opacity: .5; transition-duration: 0s; }
   <section class="section wrap contact" id="contact">
     <h2>Let’s look at what you’re building</h2>
     <p>Write a few lines about where you are and what’s bugging you, and I’ll reply within two days. If I’m not the right person, I’ll say so.</p>
-    <a class="btn" href="mailto:rodion@curiosityoffice.com">Write to Rodion <span aria-hidden="true">→</span></a>
+    <a class="btn" href="mailto:rodion@curiosityoffice.com">Write to Rodion</a>
     <p class="label">rodion@curiosityoffice.com, or <a class="mail" href="https://calendly.com/rodionsorokin" target="_blank" rel="noopener">pick a time to talk</a></p>
   </section>
 </main>
