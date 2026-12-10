@@ -52,7 +52,7 @@ body {
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
 p, figure, blockquote, ul, ol { margin: 0; }
 h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
@@ -81,7 +81,7 @@ b { font-weight: 600; }
 
 /* header */
 .top { padding-block: 34px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.top nav a { font-size: var(--t-small); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.top nav a { font-size: var(--t-small); font-weight: 500; }
 .logo { width: 330px; max-width: 70vw; }
 
 /* hero: the person is on the first screen */
@@ -119,7 +119,6 @@ b { font-weight: 600; }
 .stop .stays { margin-top: auto; padding-top: 14px; }
 .stop .stays span { display: block; font-size: var(--t-small); color: var(--muted); }
 .start { margin-top: 40px; }
-.start a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* proof */
 .quotes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 64px; }
@@ -148,7 +147,7 @@ b { font-weight: 600; }
 /* contact: its own explicit block */
 .contact { display: grid; justify-items: center; gap: 22px; text-align: center; }
 .contact p:not(.label) { max-width: 600px; }
-.mail { font-weight: 500; color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mail { font-weight: 500; color: var(--ink); }
 
 footer { margin-top: clamp(64px, 7vw, 96px); }
 footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small); color: var(--muted); }
@@ -188,11 +187,10 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
 
 .belief h3 { font-size: 24px; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 8px; }
 .belief .ask { margin-top: 10px; font-family: "Crimson Pro", Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.28; }
-.also a, .lede a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 .lede { max-width: 640px; }
 .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
-.hero .actions a:not(.btn) { font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.hero .actions a:not(.btn) { font-weight: 500; }
 .intro { max-width: 640px; margin-top: 16px; }
 @media (max-width: 760px) { .works, .beliefs { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 @media (max-width: 560px) { .work h3 { font-size: 24px; } .belief h3 { font-size: 22px; } }
