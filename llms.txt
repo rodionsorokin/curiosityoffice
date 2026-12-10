@@ -1,20 +1,27 @@
 # Curiosity Office
 
-> Curiosity Office is the independent practice of Rodion Sorokin, a product strategist based in Paris, France, working with clients internationally. He works with founders and product leads, in startups and inside big companies, who have momentum but no clear picture of where it should go. He helps them see the problem for what it is, understand the system behind it, and turn it into a vision and direction the team can act on.
+> Curiosity Office is the product strategy practice of Rodion Sorokin, based in Paris, France, working with clients internationally. He comes into a product team, sees what it can no longer see, and leaves behind a product that looks like it was always meant to exist. He works inside the team: brings ideas and concepts, works them through with the team, tests them with users and studies the market. Depending on the format, what stays is a product or a direction the team builds from.
 
-Rodion has spent fifteen years shipping products and advising founders, banks and companies. Clients include VISA (a new payment method, piloted and now rolled out internationally), Privatbank (core products at Ukraine's largest bank, 20M+ customers), Kovalska (a new way to order concrete for Ukraine's largest concrete producer), Starlit Group (a beauty-tech platform, from product strategy through design and launch), COMFY and Bank of Georgia.
+## Work
+
+- A new way to pay (VISA, 2023–2024): a push-notification-based instant payment method for VISA Direct, replacing invoicing. Piloted with multiple banks in Kazakhstan, now rolled out internationally.
+- The loyalty that works (Privatbank, 2022–2023): redesigned the loyalty platform of Ukraine's largest bank. Merchants get access to the country's largest customer base; 14 million users get offers tailored to them.
+- Envelopes (Privatbank, 2022): a product for sorting and collecting money. It became the second-largest financial tool in Ukraine for gathering military-support funds from volunteers.
+- Dinner, faster (MHP, 2019–2020): a ready-to-cook culinary line for one of Europe's largest poultry producers, from concept through supermarket pilot to permanent shelf space in national retail chains.
+- Also: Bank of Georgia, Coca-Cola, COMFY, Foxtrot, Kovalska, Naftogaz, National Art Museum of Ukraine, Ministry of Digital Transformation of Ukraine, Portmone, Poster, Starlit Group, Ukrsibbank.
 
 A good fit: a founder or product lead who wants to understand the problem before solving it, and is open to hearing that a favourite idea might be wrong. Not a fit: someone who needs a roadmap validated, or extra hands to build. The client's team does the building.
 
-## Ways to work together
+## Formats
 
-- [A first conversation](https://curiosityoffice.com/#first-conversation): free, about ten minutes, on the site. An AI trained on how Rodion asks questions asks a handful of them and writes one page about your product: what you said, what doesn't add up, and where Rodion would start. It is not Rodion and gives no advice. If you send him the page, he replies within two days and the first call starts where the page ends. The usual place to start.
-- [Shaping the vision](https://curiosityoffice.com/#shaping-the-vision): a 2–6 month project for when the goal is clear and the idea is still blurry: a new product or business line, a pivot, next year's direction, a value proposition that doesn't land. Covers what to offer and to whom, which way to go and what to drop, and which experiments will show early if the direction is wrong. Ends as a written strategy the team works from. Scope and price agreed before starting.
-- [Holding the course](https://curiosityoffice.com/#holding-the-course): an ongoing retainer for when the direction is set and the hard part is keeping it. One or two meetings a week to look at what got done and decide which signals matter. Committed by the quarter; price agreed before starting.
+- A project, 2–6 months: for a new product or business line, a pivot, next year's direction, a value proposition that doesn't land. Leaves a tested product concept and the strategy around it, written down.
+- Ongoing, committed by the quarter: for when the direction is set and the hard part is keeping it. One or two meetings a week to look at what got done and decide which signals count.
+- A second look, one week: two sessions a few days apart for when a big call is coming. Ends with one page short enough to forward to the team.
+
+Scope and price are agreed before starting.
 
 ## Contact
 
-- [Start a first conversation](https://curiosityoffice.com/#talk)
 - Email: rodion@curiosityoffice.com (replies within two days)
 - [Pick a time to talk](https://calendly.com/rodionsorokin)
 
