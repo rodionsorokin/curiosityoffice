@@ -125,8 +125,6 @@ b { font-weight: 600; }
 .quote:nth-child(4) { transform: rotate(-1deg) translateY(2px); }
 .quote blockquote { font-family: "Crimson Pro", Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.3; letter-spacing: -0.005em; }
 .quote cite { font-style: normal; font-size: var(--t-small); color: var(--muted); }
-.logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 36px; margin-top: 64px; }
-.logos .visa { width: 84px; } .logos .privat { width: 168px; } .logos .bog { width: 232px; } .logos .kov { width: 236px; } .logos .comfy { width: 148px; }
 
 /* fit */
 .dance { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 40px; }
@@ -162,14 +160,12 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
   .stop::before { left: -40px; top: 0; }
   .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dance figure { order: -1; }
-  .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; gap: 32px 24px; }
 }
 @media (max-width: 560px) {
   .quotes { grid-template-columns: minmax(0, 1fr); }
   .scribble { white-space: normal; }
   .scribble .stroke { display: none; }
   .scribble { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .logos .visa { width: 72px; } .logos .privat { width: 140px; } .logos .bog { width: 150px; } .logos .kov { width: 150px; } .logos .comfy { width: 112px; }
   .stop h3 { font-size: 22px; }
   .br { display: none; }
   .logo { width: 230px; }
@@ -182,22 +178,19 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
 .work .label { display: block; margin: 8px 0 10px; }
 .also { max-width: 760px; margin-top: 44px; color: var(--muted); }
 
-/* how I think: each belief is entered through a portal, the black oval from the drawings and the logo */
+/* how I think */
 .beliefs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(28px, 5vw, 80px); margin-top: 48px; }
-.belief { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 18px; align-items: start; }
-.portal { display: grid; place-items: center; width: 58px; height: 38px; margin-top: 2px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 16px; transform: rotate(-20deg); }
-.portal span { transform: rotate(20deg); }
+
 .belief h3 { font-size: 24px; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 8px; }
 .belief .ask { margin-top: 10px; font-family: "Crimson Pro", Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.28; }
-.more { margin-top: 44px; }
-.more a, .also a, .lede a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.also a, .lede a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 .lede { max-width: 640px; }
 .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
 .hero .actions a:not(.btn) { font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .intro { max-width: 640px; margin-top: 16px; }
 @media (max-width: 760px) { .works, .beliefs { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
-@media (max-width: 560px) { .work h3 { font-size: 24px; } .belief { grid-template-columns: 50px minmax(0, 1fr); gap: 4px 14px; } .portal { width: 46px; height: 31px; font-size: 14px; } .belief h3 { font-size: 22px; } }
+@media (max-width: 560px) { .work h3 { font-size: 24px; } .belief h3 { font-size: 22px; } }
 </style>
 <meta name="author" content="Rodion Sorokin">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -326,13 +319,6 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
       <figure class="quote"><blockquote>Rodion is the kind of person who helps you see the full picture from every possible perspective—whether it’s the technical system, the client’s perspective, or the business side.</blockquote><cite>Ivan from VISA</cite></figure>
       <figure class="quote"><blockquote>What I love about Rodion is his clear-mindedness. He always has a broad perspective. He brings a ton of fresh ideas that I’ve never heard before, and he’s constantly surprising me with what he contributes.</blockquote><cite>Margo from COMFY</cite></figure>
     </div>
-    <div class="logos" role="group" aria-label="Clients">
-      <img class="visa" src="img/visa.png" loading="lazy" decoding="async" alt="VISA" width="138" height="44">
-      <img class="privat" src="img/privatbank.png" loading="lazy" decoding="async" alt="PrivatBank" width="316" height="52">
-      <img class="bog" src="img/bog.png" loading="lazy" decoding="async" alt="Bank of Georgia" width="412" height="72">
-      <img class="kov" src="img/kovalska.png" loading="lazy" decoding="async" alt="Kovalska" width="478" height="45">
-      <img class="comfy" src="img/comfy.png" loading="lazy" decoding="async" alt="COMFY" width="248" height="58">
-    </div>
   </section>
 
   <section class="section wrap" id="think">
@@ -340,7 +326,6 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
     <p class="intro">Some products feel alive. Others feel dead, like someone assembled requirements into a specification. We want to create something alive, and we use methods designed for something dead. Four things I hold to instead.</p>
     <div class="beliefs">
       <article class="belief">
-        <span class="portal" aria-hidden="true"><span>1</span></span>
         <div>
           <h3>Wholeness comes first</h3>
           <p>A seed is small and already whole. Most teams launch fragments and promise the rest is coming.</p>
@@ -348,7 +333,6 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
         </div>
       </article>
       <article class="belief">
-        <span class="portal" aria-hidden="true"><span>2</span></span>
         <div>
           <h3>Strong centers, not features</h3>
           <p>When you add something that doesn’t strengthen what’s already there, you don’t get more life. You get clutter.</p>
@@ -356,7 +340,6 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
         </div>
       </article>
       <article class="belief">
-        <span class="portal" aria-hidden="true"><span>3</span></span>
         <div>
           <h3>Resolution, not compromise</h3>
           <p>Fast or good. Simple or powerful. Split the difference and you get something sort of okay at everything. The best products dissolve the contradiction.</p>
@@ -364,7 +347,6 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
         </div>
       </article>
       <article class="belief">
-        <span class="portal" aria-hidden="true"><span>4</span></span>
         <div>
           <h3>Emergence, not projection</h3>
           <p>A roadmap can blind you to what’s trying to emerge. Workarounds, complaints and odd uses are signals. They show where the next step wants to be.</p>
@@ -372,7 +354,6 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
         </div>
       </article>
     </div>
-    <p class="more">The long version is an essay: <a href="https://rodionsorokin.substack.com/p/strategy-without-a-map" target="_blank" rel="noopener">Strategy without a map</a>.</p>
   </section>
 
   <section class="section wrap" id="how">
