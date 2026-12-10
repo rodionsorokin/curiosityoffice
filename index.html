@@ -52,7 +52,7 @@ body {
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
 p, figure, blockquote, ul, ol { margin: 0; }
 h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
@@ -70,9 +70,12 @@ b { font-weight: 600; }
   display: inline-flex; align-items: center; gap: .55em; border: 0; cursor: pointer;
   background: var(--ink); color: var(--paper); font: 600 17px/1 var(--sans); letter-spacing: -0.01em;
   padding: 19px 30px; border-radius: 10px; text-decoration: none;
-  transition: background-color .15s ease;
+  transition: background-color .15s ease, transform .1s ease;
 }
+.btn span { display: inline-block; transition: transform .18s ease; }
 .btn:hover { background: #2A2A2A; }
+.btn:hover span { transform: translateX(5px); }
+.btn:active { transform: translateY(1px) scale(.985); }
 
 .ticks { list-style: none; padding: 0; display: grid; gap: 8px; }
 .ticks li { position: relative; padding-left: 1.5em; }
@@ -194,6 +197,19 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
 .intro { max-width: 640px; margin-top: 16px; }
 @media (max-width: 760px) { .works, .beliefs { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 @media (max-width: 560px) { .work h3 { font-size: 24px; } .belief h3 { font-size: 22px; } }
+
+/* states: a text link turns into an ink block on hover, the way the portals are black holes in the paper */
+main a:not(.btn), .top nav a { border-radius: 3px; text-decoration-color: currentColor; transition: background-color .12s ease, color .12s ease, box-shadow .12s ease, text-decoration-color .12s ease; }
+main a:not(.btn):hover, .top nav a:hover { background: var(--ink); color: var(--paper); box-shadow: 0 0 0 .09em var(--ink); text-decoration-color: transparent; }
+main a:not(.btn):active, .top nav a:active { background: #2A2A2A; color: var(--paper); box-shadow: 0 0 0 .09em #2A2A2A; text-decoration-color: transparent; }
+main .meet a:not(.btn):hover { background: var(--on-night); color: var(--night); box-shadow: 0 0 0 .09em var(--on-night); }
+main .meet a:not(.btn):active { background: #D9D5CC; color: var(--night); box-shadow: 0 0 0 .09em #D9D5CC; }
+.meet :focus-visible { outline-color: var(--on-night); }
+.top > a { display: block; transition: transform .2s ease; transform-origin: left center; }
+.top > a:hover { transform: rotate(-1.5deg); }
+.top > a:active { transform: rotate(-1.5deg) scale(.98); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn span, .top > a, main a { transition: none; } .btn:hover span, .btn:active, .top > a:hover, .top > a:active { transform: none; } }
+@media (hover: none) { main a:not(.btn):hover:not(:active), .top nav a:hover:not(:active) { background: none; color: inherit; box-shadow: none; text-decoration-color: currentColor; } .top > a:hover { transform: none; } .btn:hover span { transform: none; } }
 </style>
 <meta name="author" content="Rodion Sorokin">
 <meta name="robots" content="index, follow, max-image-preview:large">
