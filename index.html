@@ -70,12 +70,10 @@ b { font-weight: 600; }
   display: inline-flex; align-items: center; gap: .55em; border: 0; cursor: pointer;
   background: var(--ink); color: var(--paper); font: 600 17px/1 var(--sans); letter-spacing: -0.01em;
   padding: 19px 30px; border-radius: 10px; text-decoration: none;
-  transition: background-color .15s ease, transform .1s ease;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background-color .25s ease, transform .25s cubic-bezier(.2, .8, .2, 1);
 }
-.btn span { display: inline-block; transition: transform .18s ease; }
-.btn:hover { background: #2A2A2A; }
-.btn:hover span { transform: translateX(5px); }
-.btn:active { transform: translateY(1px) scale(.985); }
+.btn span { display: inline-block; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
 
 .ticks { list-style: none; padding: 0; display: grid; gap: 8px; }
 .ticks li { position: relative; padding-left: 1.5em; }
@@ -198,16 +196,23 @@ footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small
 @media (max-width: 760px) { .works, .beliefs { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 @media (max-width: 560px) { .work h3 { font-size: 24px; } .belief h3 { font-size: 22px; } }
 
-/* states: a link's line gets heavier on hover, the whole link fades while pressed */
-main a:not(.btn), .top nav a { border-radius: 3px; transition: opacity .12s ease; }
-main a:not(.btn):hover, .top nav a:hover { text-decoration-thickness: 2px; }
-.work h3 a:hover { text-decoration-thickness: 3px; }
-main a:not(.btn):active, .top nav a:active, .top > a:active { opacity: .55; }
-.top > a { display: block; transition: opacity .12s ease; }
-.top > a:hover { opacity: .75; }
+/* states. Hover, focus and press answer at once; the way back to rest is eased. */
+main a:not(.btn), .top a { border-radius: 3px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: color .25s ease, opacity .25s ease, text-decoration-color .25s ease; }
+.top nav a, .mail { padding: 14px 10px; margin: -14px -10px; }
+.top > a { display: block; }
+@media (hover: hover) {
+  main a:not(.btn):hover, .top nav a:hover { color: var(--muted); transition-duration: 0s; }
+  .meet a:not(.btn):hover { color: rgba(247, 243, 237, .62); }
+  .top > a:hover { opacity: .7; transition-duration: 0s; }
+  .btn:hover { background: #2E2E2E; transition-duration: 0s, .25s; }
+  .btn:hover span { transform: translateX(5px); }
+}
+main a:not(.btn):active, .top a:active { opacity: .5; transition-duration: 0s; }
+.btn:active { background: #000; transform: scale(.965); transition-duration: 0s; }
+.btn:active span { transform: translateX(8px); transition-duration: 0s; }
+.btn:focus-visible { outline-offset: 3px; border-radius: 10px; }
 .meet :focus-visible { outline-color: var(--on-night); }
-@media (prefers-reduced-motion: reduce) { .btn, .btn span, .top > a, main a { transition: none; } .btn:hover span, .btn:active { transform: none; } }
-@media (hover: none) { main a:not(.btn):hover, .top nav a:hover { text-decoration-thickness: 1px; } .work h3 a:hover { text-decoration-thickness: 2px; } .top > a:hover { opacity: 1; } .btn:hover span { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .btn span, main a, .top a { transition: none; } .btn:hover span, .btn:active, .btn:active span { transform: none; } .btn:active { background: #3A3A3A; } }
 </style>
 <meta name="author" content="Rodion Sorokin">
 <meta name="robots" content="index, follow, max-image-preview:large">
