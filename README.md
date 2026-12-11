@@ -31,7 +31,7 @@ MX records for email (rodion@curiosityoffice.com) stay as they are.
 
 - `index.html` holds all markup and CSS.
 - `img/` holds the drawings and client logos.
-- Body font: Graphik is listed first in `--sans`; until woff2 files are added and declared with `@font-face`, browsers fall back to Inter from Google Fonts. Testimonials use Crimson Pro italic.
+- Fonts: Graphik (self-hosted in `fonts/`, web licence from Commercial Type), Inter as fallback. Quotes and questions are set in the system Times italic.
 
 ## Search and AI discovery
 
