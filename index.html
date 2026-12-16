@@ -149,7 +149,10 @@ b { font-weight: 600; }
 .mail { font-weight: 500; color: var(--ink); }
 
 footer { margin-top: clamp(64px, 7vw, 96px); }
-footer .wrap { display: flex; padding-block: 22px 32px; font-size: var(--t-small); color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 22px 32px; font-size: var(--t-small); color: var(--muted); }
+footer a { border-radius: 3px; -webkit-tap-highlight-color: transparent; transition: color .25s ease, opacity .25s ease; }
+@media (hover: hover) { footer a:hover { color: var(--ink); transition-duration: 0s; } }
+footer a:active { opacity: .5; transition-duration: 0s; }
 
 @media (max-width: 960px) {
   .meet { grid-template-columns: minmax(0, 1fr); }
@@ -449,6 +452,7 @@ main a:not(.btn):active, .top nav a:active { opacity: .5; transition-duration: 0
 <footer>
   <div class="wrap">
     <span>Paris, France</span>
+    <a href="/mentions-legales/">Mentions légales &amp; privacy</a>
   </div>
 </footer>
 
