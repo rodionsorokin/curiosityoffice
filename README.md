@@ -30,6 +30,7 @@ MX records for email (rodion@curiosityoffice.com) stay as they are.
 ## Editing
 
 - `index.html` holds all markup and CSS.
+- `mentions-legales/index.html` is the legal notice and privacy page required by French law (LCEN). Update it if the address, capital, phone or host changes, and bump its date in the footer.
 - `img/` holds the drawings and client logos.
 - Fonts: Graphik (self-hosted in `fonts/`, web licence from Commercial Type), Inter as fallback. Quotes and questions are set in the system Times italic.
 
